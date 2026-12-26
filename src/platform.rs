@@ -193,7 +193,7 @@ pub fn set_win32_window_icon(window: &Window) {
 fn x11_window_id(window: &Window) -> Option<u32> {
     match raw_handle_of(window)? {
         RawWindowHandle::Xlib(h) => Some(h.window as u32),
-        RawWindowHandle::Xcb(h) => Some(h.window),
+        RawWindowHandle::Xcb(h) => Some(h.window.get()),
         _ => None,
     }
 }

@@ -152,7 +152,8 @@ fn platform_time_string() -> Option<String> {
 #[cfg(target_os = "windows")]
 fn platform_time_string() -> Option<String> {
     use std::os::raw::c_void;
-    use winapi::um::winnls::{GetTimeFormatW, LOCALE_USER_DEFAULT};
+    use winapi::um::datetimeapi::GetTimeFormatW;
+    use winapi::um::winnt::LOCALE_USER_DEFAULT;
     unsafe {
         let mut buf = [0u16; 64];
         let len = GetTimeFormatW(
