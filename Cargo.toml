@@ -1,6 +1,6 @@
 [package]
 name = "portview-gpui"
-version = "0.0.7"
+version = "0.0.8"
 description = "PortView: a cross-platform network connection port monitoring tool rewritten with GPUI."
 authors = ["vcyang"]
 license = "MIT"

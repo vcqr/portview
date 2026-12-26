@@ -2,7 +2,7 @@
 
 在纯 Rust + GPUI（[`gpui-kit 1.1.0`](https://github.com/longbridge/gpui-kit) / 官方 [`gpui 0.3.0`](https://github.com/zed-industries/gpui)）下对原版 [PortView 0.0.7](https://github.com/vcqr/portview)（Tauri 2 + Vue 3）进行的**高保真完全复刻**。不使用 WebView、不内嵌前端页面、不走 IPC 或 base64 图标传输，但后端规则、持久化格式、交互状态机和视觉令牌均对齐原版源码。
 
-- 版本：`0.0.7`（与原仓库 `package.json` / `tauri.conf.json` / `src-tauri/Cargo.toml` 一致）
+- 版本：`0.0.8`（GPUI 复刻版自 `0.0.8` 起独立版本号；原版 Tauri 终版为 `0.0.7`，完整备份于 `tauri` 分支）
 - 作者 / 许可：vcyang / MIT（见 `LICENSE`）
 - Bundle 标识：`com.vcyang.portview`，可执行文件名：`portview`
 
@@ -124,7 +124,7 @@ CI 工作流 `.github/workflows/build.yml` 对齐原版的触发方式（`v*` ta
   ```powershell
   powershell -ExecutionPolicy Bypass -File scripts/bundle-windows.ps1
   ```
-  `build.rs` 会在 Windows 构建时自动把 `assets/icon.ico` 和 `0.0.7` 版本信息嵌入 `portview.exe`（仅 `ICON`/`VERSIONINFO`，不重复嵌入 manifest，由 GPUI 默认 `windows-manifest` 提供）。
+  `build.rs` 会在 Windows 构建时自动把 `assets/icon.ico` 和 `0.0.8` 版本信息嵌入 `portview.exe`（仅 `ICON`/`VERSIONINFO`，不重复嵌入 manifest，由 GPUI 默认 `windows-manifest` 提供）。
 - **Linux（`deb` / `rpm` / `appimage`）**：
   ```bash
   bash scripts/package-linux.sh deb rpm

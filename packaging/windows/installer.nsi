@@ -10,7 +10,7 @@ Unicode true
   !define OUT_DIR "..\..\target\release\bundle"
 !endif
 !ifndef VERSION
-  !define VERSION "0.0.7"
+  !define VERSION "0.0.8"
 !endif
 !ifndef ARCH_TAG
   !define ARCH_TAG "x64"

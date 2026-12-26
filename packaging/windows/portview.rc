@@ -17,12 +17,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "vcyang\0"
             VALUE "FileDescription", "PortView\0"
-            VALUE "FileVersion", "0.0.7\0"
+            VALUE "FileVersion", "0.0.8\0"
             VALUE "InternalName", "portview\0"
             VALUE "LegalCopyright", "MIT License\0"
             VALUE "OriginalFilename", "portview.exe\0"
             VALUE "ProductName", "PortView\0"
-            VALUE "ProductVersion", "0.0.7\0"
+            VALUE "ProductVersion", "0.0.8\0"
         END
     END
     BLOCK "VarFileInfo"
