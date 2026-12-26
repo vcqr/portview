@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  publish-tauri:
+  publish-gpui:
     permissions:
       contents: write
     strategy:
@@ -17,28 +17,33 @@ jobs:
           # Linux x86_64 (glibc)
           - platform: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
-            args: "--target x86_64-unknown-linux-gnu --bundles deb,rpm,appimage"
-          # Linux ARM64 (glibc, native ARM runner — public repos)
+            bundles: "deb,rpm,appimage"
+            arch_tag: "x64"
+          # Linux ARM64 (glibc, native ARM runner) — AppImage omitted on ARM64 like original CI
           - platform: ubuntu-24.04-arm
             target: aarch64-unknown-linux-gnu
-            # AppImage 在 ARM64 CI 上不稳定，仅打包 deb/rpm
-            args: "--target aarch64-unknown-linux-gnu --bundles deb,rpm"
+            bundles: "deb,rpm"
+            arch_tag: "arm64"
           # macOS ARM64
           - platform: macos-15
             target: aarch64-apple-darwin
-            args: "--target aarch64-apple-darwin --bundles dmg"
+            bundles: "dmg"
+            arch_tag: "aarch64"
           # macOS x86_64
           - platform: macos-15-intel
             target: x86_64-apple-darwin
-            args: "--target x86_64-apple-darwin --bundles dmg"
-          # Windows x86_64
+            bundles: "dmg"
+            arch_tag: "x64"
+          # Windows x86_64 (MSVC required by GPUI)
           - platform: windows-latest
             target: x86_64-pc-windows-msvc
-            args: "--target x86_64-pc-windows-msvc --bundles nsis"
-          # Windows ARM64
+            bundles: "nsis"
+            arch_tag: "x64"
+          # Windows ARM64 (MSVC)
           - platform: windows-11-arm
             target: aarch64-pc-windows-msvc
-            args: "--target aarch64-pc-windows-msvc --bundles nsis"
+            bundles: "nsis"
+            arch_tag: "arm64"
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -46,24 +51,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: install dependencies (ubuntu only)
+      - name: install build & packaging dependencies (ubuntu)
         if: startsWith(matrix.platform, 'ubuntu')
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xdg-utils
+          # Official GPUI Kit 1.1 system list (Ubuntu 24.04) + bindgen libclang + rpm/patchelf
+          sudo apt-get install -y \
+            gcc g++ clang libclang-dev pkg-config \
+            libfontconfig-dev libwayland-dev libwebkit2gtk-4.1-dev \
+            libxkbcommon-x11-dev libx11-xcb-dev libssl-dev libzstd-dev \
+            vulkan-validationlayers libvulkan1 \
+            patchelf xdg-utils rpm
 
-      - name: setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - name: install NSIS (windows)
+        if: startsWith(matrix.platform, 'windows')
+        shell: powershell
+        run: |
+          $cmd = Get-Command makensis.exe -ErrorAction SilentlyContinue
+          if (-not $cmd) {
+            choco install nsis --no-progress -y
+          }
 
-      - name: setup node
-        uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-          cache: "pnpm"
-
-      - name: install Rust stable
+      - name: install Rust stable (>= 1.100 required by gpui-kit 1.1)
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -71,41 +80,77 @@ jobs:
       - name: Rust cache
         uses: swatinem/rust-cache@v2
         with:
-          workspaces: "./src-tauri -> target"
+          workspaces: ". -> target"
 
-      - name: install frontend dependencies
-        run: pnpm install --frozen-lockfile
+      - name: run tests (lockfile verified)
+        shell: bash
+        run: |
+          rustc --version
+          cargo test --locked --target ${{ matrix.target }}
 
-      - name: generate release notes
+      - name: bundle macOS .app and DMG
+        if: startsWith(matrix.platform, 'macos')
+        env:
+          CARGO_BUILD_TARGET: ${{ matrix.target }}
+        run: bash scripts/bundle-macos.sh
+
+      - name: download appimagetool (Linux x86_64 AppImage only)
+        if: startsWith(matrix.platform, 'ubuntu') && contains(matrix.bundles, 'appimage')
+        run: |
+          curl -fL https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage -o /tmp/appimagetool
+          chmod +x /tmp/appimagetool
+
+      - name: package Linux bundles
+        if: startsWith(matrix.platform, 'ubuntu')
+        env:
+          CARGO_BUILD_TARGET: ${{ matrix.target }}
+          APPIMAGETOOL: /tmp/appimagetool
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: |
+          IFS=',' read -ra PKGS <<< "${{ matrix.bundles }}"
+          bash scripts/package-linux.sh "${PKGS[@]}"
+
+      - name: package Windows NSIS installer
+        if: startsWith(matrix.platform, 'windows')
+        shell: powershell
+        run: |
+          $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+          powershell -ExecutionPolicy Bypass -File scripts/bundle-windows.ps1 -Target "${{ matrix.target }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: upload workflow artifacts (manual runs & tag builds)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PortView-${{ matrix.target }}
+          path: target/release/bundle/*
+          if-no-files-found: error
+
+      - name: generate release notes (commit range like original workflow)
         id: release_notes
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
-          # 获取上一个 tag
           PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
           if [ -z "$PREV_TAG" ]; then
-            # 首次发布：全部 commit
             NOTES=$(git log --no-merges --pretty=format:"- %s" HEAD)
           else
             NOTES=$(git log --no-merges --pretty=format:"- %s" ${PREV_TAG}..HEAD)
           fi
-          # 转义换行，写入 GITHUB_OUTPUT
           EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
           echo "body<<$EOF" >> "$GITHUB_OUTPUT"
           echo "$NOTES" >> "$GITHUB_OUTPUT"
           echo "$EOF" >> "$GITHUB_OUTPUT"
 
-      - uses: tauri-apps/tauri-action@v0
+      - name: publish GitHub Release assets (v* tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body: ${{ steps.release_notes.outputs.body || 'See assets to download and install.' }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: target/release/bundle/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 如需启用自动更新签名，再添加以下环境变量（仓库 Secrets 中配置）：
-          # TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          # TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        with:
-          # 仅在推送 v* tag 时创建 Release；手动触发（workflow_dispatch）只做全平台构建验证
-          tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
-          releaseName: "${{ github.ref_name }}"
-          releaseBody: ${{ steps.release_notes.outputs.body || 'See assets to download and install.' }}
-          releaseDraft: false
-          prerelease: false
-          args: ${{ matrix.args }}

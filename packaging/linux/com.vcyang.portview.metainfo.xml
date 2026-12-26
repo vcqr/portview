@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.vcyang.portview</id>
+  <name>PortView</name>
+  <summary>TCP/UDP network connection port monitor</summary>
+  <summary xml:lang="zh-CN">跨平台 TCP/UDP 网络连接端口查看工具</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="vcyang">
+    <name>vcyang</name>
+  </developer>
+  <description>
+    <p>Real-time cross-platform viewer for system TCP and UDP connections with process lineage tracing.</p>
+    <p xml:lang="zh-CN">实时显示系统 TCP/UDP 连接情况，支持端口与 PID 追踪、进程调用链与流量统计。</p>
+  </description>
+  <launchable type="desktop-id">portview.desktop</launchable>
+  <url type="homepage">https://github.com/vcqr/portview</url>
+  <provides>
+    <binary>portview</binary>
+  </provides>
+</component>

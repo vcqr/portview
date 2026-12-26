@@ -1,0 +1,73 @@
+[package]
+name = "portview-gpui"
+version = "0.0.7"
+description = "PortView: a cross-platform network connection port monitoring tool rewritten with GPUI."
+authors = ["vcyang"]
+license = "MIT"
+repository = "https://github.com/vcqr/portview"
+edition = "2024"
+
+[[bin]]
+name = "portview"
+path = "src/main.rs"
+
+[dependencies]
+gpui-kit = "1.1.0"
+rust-i18n = "4.2"
+netstat2 = "0.11"
+sysinfo = "0.40"
+md5 = "0.8"
+dirs = "7.0"
+chrono = "0.4"
+image = { version = "0.25", features = ["png"] }
+resvg = "0.51"
+tray-icon = "0.29"
+auto-launch = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+indexmap = "2"
+raw-window-handle = "0.6"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tempfile = "3.0"
+objc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = "0.14"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winapi = { version = "0.3", features = [
+    "processthreadsapi",
+    "handleapi",
+    "winnt",
+    "winuser",
+    "wingdi",
+    "shellapi",
+    "synchapi",
+    "errhandlingapi",
+    "winnls",
+    "libloaderapi",
+] }
+
+[target.'cfg(target_os = "windows")'.build-dependencies]
+embed-resource = "3.0"
+
+[dev-dependencies]
+tempfile = "3.0"
+
+# Speed up debug builds: leave framework crates optimized at runtime.
+[profile.dev.package]
+gpui = { opt-level = 3 }
+gpui_platform = { opt-level = 3 }
+gpui-component = { opt-level = 3 }
+gpui-base = { opt-level = 3 }
+gpui-kit = { opt-level = 3 }
+gpui-kit-assets = { opt-level = 3 }
+taffy = { opt-level = 3 }
+ttf-parser = { opt-level = 3 }
+
+[profile.release]
+strip = "symbols"

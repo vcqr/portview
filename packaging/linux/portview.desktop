@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PortView
+Comment=Cross-platform network connection port monitor
+Comment[zh_CN]=跨平台网络连接端口查看工具
+Exec=portview
+Icon=portview
+Terminal=false
+Categories=Network;Utility;System;
+Keywords=port;network;tcp;udp;socket;

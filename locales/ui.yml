@@ -1,0 +1,340 @@
+_version: 2
+appTitle:
+  zh: "PortView"
+  en: "PortView"
+zh:
+  zh: "中文"
+  en: "中文"
+en:
+  zh: "English"
+  en: "English"
+menu:
+  language:
+    zh: "语言:"
+    en: "Language:"
+  theme:
+    zh: "主题:"
+    en: "Theme:"
+  darkTheme:
+    zh: "暗色"
+    en: "Dark"
+  lightTheme:
+    zh: "亮色"
+    en: "Light"
+  protocol:
+    zh: "协议:"
+    en: "Protocol:"
+  protocolAll:
+    zh: "全部"
+    en: "All"
+  protocolTCP:
+    zh: "TCP"
+    en: "TCP"
+  protocolUDP:
+    zh: "UDP"
+    en: "UDP"
+  state:
+    zh: "状态:"
+    en: "State:"
+  stateAll:
+    zh: "全部"
+    en: "All"
+  stateListen:
+    zh: "监听"
+    en: "Listen"
+  stateEstablished:
+    zh: "已建立"
+    en: "Established"
+  stateTimeWait:
+    zh: "等待"
+    en: "Time Wait"
+  stateCloseWait:
+    zh: "关闭等待"
+    en: "Close Wait"
+  stateSynSent:
+    zh: "同步发送"
+    en: "Syn Sent"
+  stateSynRecv:
+    zh: "同步接收"
+    en: "Syn Received"
+  stateFinWait1:
+    zh: "结束等待1"
+    en: "Fin Wait 1"
+  stateFinWait2:
+    zh: "结束等待2"
+    en: "Fin Wait 2"
+  stateLastAck:
+    zh: "最后确认"
+    en: "Last Ack"
+  stateClosing:
+    zh: "关闭中"
+    en: "Closing"
+  stateUnconn:
+    zh: "未连接"
+    en: "Unconnected"
+  searchProcess:
+    zh: "搜索进程:"
+    en: "Search Process:"
+  searchPlaceholder:
+    zh: "输入进程名称..."
+    en: "Enter process name..."
+  searchLocalPort:
+    zh: "本地端口:"
+    en: "Local Port:"
+  localPortPlaceholder:
+    zh: "输入本地端口..."
+    en: "Enter local port..."
+  trace:
+    zh: "追踪:"
+    en: "Trace:"
+  tracePlaceholder:
+    zh: "端口或 PID..."
+    en: "Port or PID..."
+  traceButton:
+    zh: "追踪"
+    en: "Trace"
+  autoRefresh:
+    zh: "自动刷新:"
+    en: "Auto Refresh:"
+  refreshStart:
+    zh: "开始"
+    en: "Start"
+  refreshStop:
+    zh: "停止"
+    en: "Stop"
+  refreshInterval:
+    zh: "秒"
+    en: "sec"
+  about:
+    zh: "关于"
+    en: "About"
+tableHeaders:
+  processName:
+    zh: "进程名称"
+    en: "Process Name"
+  pid:
+    zh: "PID"
+    en: "PID"
+  protocol:
+    zh: "协议"
+    en: "Protocol"
+  localAddr:
+    zh: "本地地址"
+    en: "Local Address"
+  localPort:
+    zh: "本地端口"
+    en: "Local Port"
+  remoteAddr:
+    zh: "远程地址"
+    en: "Remote Address"
+  remotePort:
+    zh: "远程端口"
+    en: "Remote Port"
+  state:
+    zh: "状态"
+    en: "State"
+  startTime:
+    zh: "启动时间"
+    en: "Start Time"
+table:
+  emptyTitle:
+    zh: "暂无网络连接"
+    en: "No active connections"
+  emptyHint:
+    zh: "连接信息将在此处显示，可开启自动刷新持续监控"
+    en: "Connections will appear here — enable auto refresh for live monitoring"
+contextMenu:
+  processDetails:
+    zh: "进程详情"
+    en: "Process Details"
+  openContainingFolder:
+    zh: "打开程序所在目录"
+    en: "Open Containing Folder"
+  killProcess:
+    zh: "杀死进程"
+    en: "Kill Process"
+statusBar:
+  totalConnections:
+    zh: "总计连接"
+    en: "Total Connections"
+  tcpConnections:
+    zh: "TCP连接"
+    en: "TCP Connections"
+  udpConnections:
+    zh: "UDP连接"
+    en: "UDP Connections"
+  established:
+    zh: "已建立"
+    en: "Established"
+  listen:
+    zh: "监听"
+    en: "Listen"
+  wait:
+    zh: "等待"
+    en: "Time Wait"
+  closeWait:
+    zh: "关闭等待"
+    en: "Close Wait"
+  other:
+    zh: "其他状态"
+    en: "Other State"
+  kernel:
+    zh: "内核连接"
+    en: "Kernel Connections"
+  lastUpdate:
+    zh: "上次更新"
+    en: "Last Update"
+  sessionTotal:
+    zh: "共"
+    en: "Total "
+  refreshInterval:
+    zh: "自动刷新"
+    en: "Auto Refresh"
+modal:
+  processDetails:
+    zh: "进程详情"
+    en: "Process Details"
+  pid:
+    zh: "PID"
+    en: "PID"
+  name:
+    zh: "名称"
+    en: "Name"
+  commandLine:
+    zh: "命令行"
+    en: "Command Line"
+  executablePath:
+    zh: "执行路径"
+    en: "Executable Path"
+  memoryUsage:
+    zh: "内存使用"
+    en: "Memory Usage"
+  cpuUsage:
+    zh: "CPU使用率"
+    en: "CPU Usage"
+  parentPid:
+    zh: "父进程PID"
+    en: "Parent PID"
+  startTime:
+    zh: "启动时间"
+    en: "Start Time"
+  openFolder:
+    zh: "打开所在文件夹"
+    en: "Open Containing Folder"
+  copy:
+    zh: "复制"
+    en: "Copy"
+  copied:
+    zh: "已复制"
+    en: "Copied"
+  refresh:
+    zh: "刷新"
+    en: "Refresh"
+  processGone:
+    zh: "该进程已退出，以下为最后获取的信息"
+    en: "This process has exited — showing the last known info"
+lineage:
+  title:
+    zh: "调用链"
+    en: "Process Lineage"
+  rootTag:
+    zh: "系统根"
+    en: "System Root"
+  locatedTag:
+    zh: "已定位"
+    en: "Located"
+  parentExited:
+    zh: "启动它的进程已退出，链在此断开"
+    en: "Its parent has exited — chain ends here"
+  children:
+    zh: "子进程"
+    en: "Child Processes"
+  copyChain:
+    zh: "复制调用链"
+    en: "Copy lineage"
+  refresh:
+    zh: "重新追踪"
+    en: "Re-trace"
+  loading:
+    zh: "正在追踪调用链..."
+    en: "Tracing lineage..."
+  empty:
+    zh: "暂无调用链信息"
+    en: "No lineage info"
+  close:
+    zh: "关闭"
+    en: "Close"
+  back:
+    zh: "返回上一进程"
+    en: "Back to previous process"
+  nodeHint:
+    zh: "单击：在列表中定位该进程；双击：查看该进程详情"
+    en: "Click: locate in list; Double-click: inspect process"
+alerts:
+  processKilled:
+    zh: "成功杀死进程: %{name} (PID: %{pid})"
+    en: "Successfully killed process: %{name} (PID: %{pid})"
+  processKillFailed:
+    zh: "杀死进程失败: %{error}"
+    en: "Failed to kill process: %{error}"
+  getConnectionsFailed:
+    zh: "获取连接列表失败: %{error}"
+    en: "Failed to get connections: %{error}"
+  getProcessDetailsFailed:
+    zh: "获取进程详情失败: %{error}"
+    en: "Failed to get process details: %{error}"
+  getLineageFailed:
+    zh: "获取调用链失败: %{error}"
+    en: "Failed to get lineage: %{error}"
+  noConnectionsForPid:
+    zh: "该进程没有活动连接"
+    en: "No active connections for this process"
+  traceInvalidInput:
+    zh: "请输入数字格式的端口号或 PID"
+    en: "Please enter a numeric port or PID"
+  traceNotFound:
+    zh: "未找到端口或 PID %{input} 对应的进程"
+    en: "No process found for port or PID %{input}"
+  tracePortShared:
+    zh: "端口 %{port} 由 %{count} 个进程共享，已追踪 PID %{pid}"
+    en: "Port %{port} is shared by %{count} processes; tracing PID %{pid}"
+  openFolderFailed:
+    zh: "打开文件夹失败: %{error}"
+    en: "Failed to open folder: %{error}"
+  noExecutablePath:
+    zh: "进程 %{name} 没有可执行文件路径"
+    en: "Process %{name} has no executable path"
+  connectionStateChanged:
+    zh: "检测到 %{count} 个连接状态发生变化"
+    en: "Detected %{count} connection(s) with state changes"
+  dialogTitle:
+    zh: "提示"
+    en: "Prompt"
+about:
+  title:
+    zh: "关于"
+    en: "About PortView"
+  appName:
+    zh: "应用名称"
+    en: "Application Name"
+  version:
+    zh: "版本"
+    en: "Version"
+  description:
+    zh: "描述"
+    en: "Description"
+  descriptionText:
+    zh: "PortView 是一款跨平台的网络连接端口查看工具，可实时显示系统的TCP/UDP连接情况。"
+    en: "PortView is a cross-platform network connection port monitoring tool that displays TCP/UDP connections in real-time."
+  author:
+    zh: "作者"
+    en: "Author"
+  github:
+    zh: "GitHub"
+    en: "GitHub"
+  githubLink:
+    zh: "https://github.com/vcqr/portview"
+    en: "https://github.com/vcqr/portview"
+  okButton:
+    zh: "确定"
+    en: "OK"
