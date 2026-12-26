@@ -680,10 +680,14 @@ mod tests {
         let res = get_process_details(2_147_483_647);
         assert!(res.is_err());
         let killed = kill_process(2_147_483_647);
-        assert_eq!(
-            killed.unwrap_err(),
+        // Windows: OpenProcess fails first ("open"); Unix: kill() fails
+        // directly ("kill") — both match the original verbatim.
+        let expected = if cfg!(target_os = "windows") {
+            "Failed to open process with PID 2147483647"
+        } else {
             "Failed to kill process with PID 2147483647"
-        );
+        };
+        assert_eq!(killed.unwrap_err(), expected);
     }
 
     #[test]
